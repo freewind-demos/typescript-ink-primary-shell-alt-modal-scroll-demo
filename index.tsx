@@ -23,7 +23,8 @@ const openPanel = async (panelId: PanelId): Promise<void> => {
   // 记录会话
   recordPanelOpen(panelId);
 
-  // 离开 primary：必须先 unmount 才能换 alternateScreen
+  // 离开 primary：先擦帧再 unmount，否则 alternate 快照会带上 shell，返回后 remount 重复
+  shellInstance?.clear();
   shellInstance?.unmount();
   shellInstance = null;
 
